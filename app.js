@@ -27,7 +27,7 @@ const cv = $('stage'), cx = cv.getContext('2d');
 let time = 0, playing = !still, last = 0;
 function mark(c, w, h) { c.save(); c.globalAlpha = .34; c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 2; c.font = '800 74px Gabarito, sans-serif'; c.textAlign = 'center'; c.translate(w / 2, h / 2); c.rotate(-.42); for (let y = -1200; y <= 1200; y += 300) for (let x = -1400; x <= 1400; x += 700) { const xx = x + (y / 300 % 2) * 180; c.strokeText('PREVIEW', xx, y); c.fillText('PREVIEW', xx, y); } c.restore(); }
 function paint() { const [w, h] = dims(); if (cv.width !== w / 2 || cv.height !== h / 2) { cv.width = w / 2; cv.height = h / 2; } cv.classList.toggle('sq', w === h); document.querySelector('.tool').classList.toggle('land', w > h); cx.save(); cx.scale(.5, .5); T().draw(cx, w, h, time, data()); mark(cx, w, h); cx.restore(); if (document.activeElement !== $('seek') || playing) $('seek').value = time; }
-let stageSeen = true; new IntersectionObserver(e => stageSeen = e[e.length - 1].isIntersecting).observe(cv);   // no drawing while the player is off screen
+let stageSeen = false; new IntersectionObserver(e => stageSeen = e[e.length - 1].isIntersecting).observe(cv);   // no drawing while the player is off screen
 function loop(now) { if (playing && !$('make').open) { time += Math.min(.1, (now - last) / 1000); if (time >= DUR) { time = 0; if (snd.on) startSound(); } if (stageSeen) paint(); } last = now; requestAnimationFrame(loop); }
 const snd = { on: false, ac: null, src: null };
 function stopSound() { try { snd.src?.stop(); } catch {} snd.src = null; }
@@ -40,7 +40,7 @@ $('sound').onclick = () => { snd.on = !snd.on; $('sound').textContent = snd.on ?
 // Editor
 $('templates').innerHTML = LIVE.map(x => `<button data-t="${x.id}">${isNew(x) ? '<i>New</i>' : ''}<canvas width="162" height="288"></canvas><span>${x.name}<small>${x.kind}</small></span></button>`).join('');
 $('count').textContent = `${LIVE.length} designs`;
-function thumbs() { document.querySelectorAll('#templates button').forEach(b => { const x = TEMPLATES.find(q => q.id === b.dataset.t), c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.15, .15); x.draw(c, 1080, 1920, x.still, data(x)); c.restore(); }); }
+function thumbs(only) { (only ? [only] : document.querySelectorAll('#templates button')).forEach(b => { const x = TEMPLATES.find(q => q.id === b.dataset.t), c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.15, .15); x.draw(c, 1080, 1920, x.still, data(x)); c.restore(); }); }
 
 let tt; const later = () => { clearTimeout(tt); tt = setTimeout(thumbs, 250); };
 function sync(fields) {
@@ -98,7 +98,7 @@ $('codeForm').onsubmit = async e => {
   if (btn.disabled) return; const label = btn.textContent, say = m => $('codeErr').textContent = m; say(''); btn.disabled = true; btn.textContent = 'Checking your code';
   try {
     const a = await ask('check', key);
-    if (!a.ok) say("That code isn't right. Check it against the one we sent you."); else if (!a.left) say('All 5 downloads on this code have been used.'); else { $('code').value = ''; $('pay').close(); }
+    if (!a.ok) say("That code isn't right. Check it against the one we sent you."); else if (!a.left) say('All 5 downloads on this code have been used.'); else { $('code').value = ''; $('pay').close(); if (!window.Mediabunny) script('lib/mediabunny.js').catch(() => {}); }
   } catch { say("We couldn't check your code. Check your internet connection and try again."); } finally { btn.disabled = false; btn.textContent = label; }
 };
 
@@ -109,7 +109,7 @@ window.claude?.use?.('downloads').then(d => saver = d);
 async function render(progress) {
   if (!window.Mediabunny) await script('lib/mediabunny.js'); const M = window.Mediabunny, [w, h] = dims(), bitrate = 7e6;
   await Promise.all(['Shrikhand', '"DM Serif Display"', 'Anton', '700 40px Gabarito', '600 40px Outfit'].map(f => document.fonts.load(f.includes('px') ? f : `40px ${f}`)));
-  await loadArt(); let k = 1; if (!await M.canEncodeVideo('avc', { width: w, height: h, bitrate })) { k = 2 / 3; if (!await M.canEncodeVideo('avc', { width: w * k, height: h * k, bitrate })) throw new Error('unsupported'); }
+  await loadArt(true); let k = 1; if (!await M.canEncodeVideo('avc', { width: w, height: h, bitrate })) { k = 2 / 3; if (!await M.canEncodeVideo('avc', { width: w * k, height: h * k, bitrate })) throw new Error('unsupported'); }
   const music = await makeMusic(musicOf()); if (music && !await M.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: 44100, bitrate: 160000 })) { await script('lib/aac-encoder.js'); window.MediabunnyAacEncoder.registerAacEncoder(); }
   const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d', { alpha: false }), d = data(), tpl = T(), target = new M.BufferTarget(), out = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
   const v = new M.CanvasSource(c, { codec: 'avc', bitrate, keyFrameInterval: 2 }); out.addVideoTrack(v, { frameRate: FPS }); let a; if (music) { a = new M.AudioBufferSource({ codec: 'aac', bitrate: 160000 }); out.addAudioTrack(a); }
@@ -138,7 +138,12 @@ $('download').onclick = async () => {
 $('makeClose').onclick = () => $('make').close(); $('make').oncancel = e => { if ($('makeClose').hidden) e.preventDefault(); }; $('make').onclose = () => { cancelled = true; $('result').pause(); startSound(); };
 if (typeof VideoEncoder === 'undefined') $('support').hidden = false; else VideoEncoder.isConfigSupported({ codec: 'avc1.42001f', width: 720, height: 1280, bitrate: 5e6, framerate: 30 }).then(r => $('support').hidden = r.supported, () => $('support').hidden = false);
 
-if (still) { time = T().still; setPlay(false); } sync(true); showCredit(); refresh().catch(() => {}); paint(); thumbs(); document.fonts.ready.then(() => Promise.all(['40px Shrikhand', '40px "DM Serif Display"', '40px Anton', '600 40px Outfit'].map(f => document.fonts.load(f)))).then(() => { thumbs(); paint(); }); loadArt().then(() => { thumbs(); paint(); }); requestAnimationFrame(n => { last = n; loop(n); });
+if (still) { time = T().still; setPlay(false); } sync(true); showCredit();
+// The first screen comes first. The rest is prepared once it has loaded, or sooner if the visitor scrolls, in small steps so the page never freezes
+const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40), steps = jobs => { const go = () => { const j = jobs.shift(); if (j) { j(); idle(go); } }; idle(go); };
+const wake = [], whenNear = (el, f) => { let done; const run = () => { if (!done) { done = true; o.disconnect(); f(); } }, o = new IntersectionObserver(e => e.some(x => x.isIntersecting) && run(), { rootMargin: '500px' }); o.observe(el); wake.push(run); };
+if (document.readyState === 'complete') setTimeout(() => wake.forEach(f => f()), 300); else addEventListener('load', () => setTimeout(() => wake.forEach(f => f()), 300));
+whenNear($('maker'), async () => { refresh().catch(() => {}); await Promise.all([loadArt(), ...['40px Shrikhand', '40px "DM Serif Display"', '40px Anton', '40px Gabarito', '600 40px Outfit'].map(f => document.fonts.load(f).catch(() => {}))]); steps([paint, ...[...document.querySelectorAll('#templates button')].map(b => () => thumbs(b))]); }); requestAnimationFrame(n => { last = n; loop(n); });
 
 // The four shapes: each one plays a random design, then moves on to another. They use the sample shop, so nobody can record their own video clean
 {
@@ -147,8 +152,7 @@ if (still) { time = T().still; setPlay(false); } sync(true); showCredit(); refre
   const draw = k => { const [w, h] = k.size, g = k.c.getContext('2d'), x = k.x; g.save(); g.scale(k.c.width / w, k.c.height / h); x.draw(g, w, h, k.t, { ...SAMPLE, headline: x.headline, message: x.message, color: x.color, logo: null, photo: null, plate: true }); g.restore(); };
   // Drawn only as large as they are shown, to stay light on phones
   const measure = () => cards.forEach(k => { const [w, h] = k.size, s = Math.min(.4, k.c.clientWidth * Math.min(devicePixelRatio || 1, 2) / w) || .4, W = Math.round(w * s), H = Math.round(h * s); if (k.c.width !== W) { k.c.width = W; k.c.height = H; if (k.x) draw(k); } });
-  cards.forEach((k, i) => { next(k); k.t = still ? k.x.still : 1.5 + i * 2.5; }); measure(); new ResizeObserver(measure).observe($('shapes'));
-  const all = () => cards.forEach(draw); all(); loadArt().then(all); document.fonts.ready.then(all);
+  cards.forEach((k, i) => { next(k); k.t = still ? k.x.still : 1.5 + i * 2.5; }); whenNear($('shapes'), async () => { await loadArt(); steps([measure, ...cards.map(k => () => draw(k)), () => new ResizeObserver(measure).observe($('shapes'))]); });
   if (!still) {
     let on = false, was = 0, turn = 0; new IntersectionObserver(e => on = e[e.length - 1].isIntersecting).observe($('shapes'));
     const run = n => {
@@ -167,5 +171,5 @@ function shine(f, t) { const c = f.c; c.setTransform(f.d, 0, 0, f.d, 0, 0); c.cl
 const seen = new IntersectionObserver(es => es.forEach(e => fields.find(f => f.el === e.target).on = e.isIntersecting)); fields.forEach(f => { seen.observe(f.el); new ResizeObserver(() => fit(f)).observe(f.el); });
 let lastShine = 0; const glint = n => { if (n - lastShine > 32 && !$('make').open && !document.hidden) { lastShine = n; tilt += (aim - tilt) * .06; fields.forEach(f => f.on && shine(f, n / 1000)); } requestAnimationFrame(glint); }; if (!still) requestAnimationFrame(glint);
 // Fine glitter dust for the page background, drawn once
-{ const c = document.createElement('canvas'); c.width = c.height = 700; const g = c.getContext('2d'), q = rng(41); for (let i = 0; i < 620; i++) { g.save(); g.translate(q() * 700, q() * 700); g.rotate(q() * 6); g.globalAlpha = .1 + q() ** 3 * .75; g.fillStyle = ['#ffd9bd', '#ffb0bf', '#fff'][i % 3]; const s = .6 + q() ** 4 * 2.2; g.scale(1, .5 + q() * .5); g.beginPath(); for (let k = 0; k < 6; k++) g.lineTo(Math.cos(k * TAU / 6) * s, Math.sin(k * TAU / 6) * s); g.fill(); g.restore(); } document.documentElement.style.setProperty('--dust', `url(${c.toDataURL()})`); }
+wake.push(() => idle(() => { const c = document.createElement('canvas'); c.width = c.height = 700; const g = c.getContext('2d'), q = rng(41); for (let i = 0; i < 620; i++) { g.save(); g.translate(q() * 700, q() * 700); g.rotate(q() * 6); g.globalAlpha = .1 + q() ** 3 * .75; g.fillStyle = ['#ffd9bd', '#ffb0bf', '#fff'][i % 3]; const s = .6 + q() ** 4 * 2.2; g.scale(1, .5 + q() * .5); g.beginPath(); for (let k = 0; k < 6; k++) g.lineTo(Math.cos(k * TAU / 6) * s, Math.sin(k * TAU / 6) * s); g.fill(); g.restore(); } c.toBlob(b => document.documentElement.style.setProperty('--dust', `url(${URL.createObjectURL(b)})`)); }));
 }

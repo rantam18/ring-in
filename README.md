@@ -9,3 +9,4 @@ A New Year and Christmas video maker for small businesses, live at https://ringi
 - Downloads are counted by a small Google Apps Script web app ("Ring In counter - do not delete"). Its address is `counter` in the shop settings. If it is removed, nobody can unlock or download.
 - `.github/workflows/watch.yml`: checks the live site every hour and opens an issue if it is down or altered.
 - `tools/stamp.sh`: run before publishing, so visitors get new scripts straight away.
+- `img/s/`: half-size copies used on the page. Exports use the full-size files in `img/`. If you change a picture, make both.
