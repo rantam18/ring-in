@@ -40,7 +40,7 @@ $('sound').onclick = () => { snd.on = !snd.on; $('sound').textContent = snd.on ?
 $('templates').innerHTML = LIVE.map(x => `<button data-t="${x.id}">${isNew(x) ? '<i>New</i>' : ''}<canvas width="162" height="288"></canvas><span>${x.name}<small>${x.kind}</small></span></button>`).join('');
 $('count').textContent = `${LIVE.length} designs`;
 function thumbs() { document.querySelectorAll('#templates button').forEach(b => { const x = TEMPLATES.find(q => q.id === b.dataset.t), c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.15, .15); x.draw(c, 1080, 1920, x.still, data(x)); c.restore(); }); shapes(); }
-function shapes() { document.querySelectorAll('#shapes button').forEach(b => { const [w, h] = SIZES[b.dataset.v], c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.4, .4); T().draw(c, w, h, T().still, data()); mark(c, w, h); c.restore(); }); }
+function shapes() { document.querySelectorAll('#shapes button').forEach(b => { const [w, h] = SIZES[b.dataset.v], c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.4, .4); T().draw(c, w, h, T().still, data()); c.restore(); }); }
 let tt; const later = () => { clearTimeout(tt); tt = setTimeout(thumbs, 250); };
 function sync(fields) {
   const d = T(); document.querySelectorAll('#templates button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === d.id));
