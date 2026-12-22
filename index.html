@@ -78,7 +78,7 @@ input[type=color]{width:62px;height:46px;padding:4px;border:0;border-radius:16px
 </style>
 <section class="band" id="maker"><div class="in"><div class="tool">
 <div class="view"><div class="glass bezel"><canvas id="stage" width="540" height="960" role="img" aria-label="Preview of your video"></canvas></div>
-<div class="glass play"><button id="play">Pause</button><input id="seek" type="range" min="0" max="15" step="0.05" value="0" aria-label="Position in video"><button id="sound" aria-pressed="false">Sound off</button></div></div>
+<div class="glass play"><button id="play">Pause</button><input id="seek" type="range" min="0" max="15" step="0.05" value="0" aria-label="Position in video"><button id="sound">Unmute</button></div></div>
 <div class="glass panel">
 <div class="top"><b id="count">10 designs</b><button class="link" id="unshuffle" hidden>Undo</button><button class="btn" id="shuffle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.5 10c1-1.7 2.2-3 4-3H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
 <div id="templates" aria-label="Designs"></div>
@@ -177,7 +177,7 @@ async function startSound() { stopSound(); if (!snd.on || !playing) return; cons
 function setPlay(v) { playing = v; $('play').textContent = v ? 'Pause' : 'Play'; v ? startSound() : stopSound(); }
 $('play').onclick = cv.onclick = () => setPlay(!playing);
 $('seek').oninput = e => { setPlay(false); time = +e.target.value; paint(); };
-$('sound').onclick = () => { snd.on = !snd.on; $('sound').textContent = snd.on ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', snd.on); if (snd.on) { snd.ac ||= new AudioContext(); snd.ac.resume(); if (!playing) setPlay(true); else startSound(); } else stopSound(); };
+$('sound').onclick = () => { snd.on = !snd.on; $('sound').textContent = snd.on ? 'Mute' : 'Unmute'; if (snd.on) { snd.ac ||= new AudioContext(); snd.ac.resume(); if (!playing) setPlay(true); else startSound(); } else stopSound(); };
 
 // Editor
 $('templates').innerHTML = LIVE.map(x => `<button data-t="${x.id}">${isNew(x) ? '<i>New</i>' : ''}<canvas width="162" height="288"></canvas><span>${x.name}<small>${x.kind}</small></span></button>`).join('');
