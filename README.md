@@ -4,5 +4,4 @@ A New Year and Christmas video maker for small businesses, live at https://ringi
 
 - `index.html`: the page. Shop settings (Payhip checkout link, support email) are near the top of its script.
 - `scenes.js`: the video designs and music. New designs are added to the `TEMPLATES` list. A `from` date keeps one hidden until that day.
-- `codes.js`: fingerprints of the unlock codes. The codes themselves are never stored here.
 - `lib/`: [Mediabunny](https://mediabunny.dev) and its AAC encoder (MPL-2.0), used to make the MP4.
