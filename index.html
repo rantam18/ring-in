@@ -123,7 +123,7 @@ footer{background:#1c030e}footer.band{padding-block:34px}footer .in{display:flex
 @media(max-width:640px){#faq dl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="faq"><div class="in"><h2>Before you buy</h2><dl class="glass">
-<div><dt>How do I get my code?</dt><dd>Pay with PayPal. We send a code to your PayPal email address once we see the payment. Enter it here to unlock 5 downloads.</dd></div>
+<div><dt>How do I get my code?</dt><dd>Press Get 5 videos and pay with PayPal on Payhip, our checkout page. Your code appears right after you pay. Enter it here to unlock 5 downloads.</dd></div>
 <div><dt>Can I check the video first?</dt><dd>Yes. The preview shows the whole video with your details, with a watermark. The MP4 you download has none.</dd></div>
 <div><dt>Will there be new designs?</dt><dd>Yes, new ones appear here through the year. Your code works on any design on the page.</dd></div>
 <div><dt>What does Shuffle do?</dt><dd>It picks a random design and colour for you. Your words, logo and shape stay the same.</dd></div>
@@ -138,8 +138,8 @@ dialog{border:0;border-radius:34px;padding:0;width:min(480px,calc(100vw - 32px))
 .dlg{padding:30px;display:grid;gap:16px}.dlg h2{font-size:32px}.dlg hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:2px 0}.dlg .btn{width:100%}.dlg form{display:grid;gap:12px}.dlg .err:empty{display:none}
 #code{text-transform:uppercase;letter-spacing:.04em}progress{width:100%;height:14px;appearance:none;border:0;border-radius:99px;overflow:hidden;background:#1f041180}progress::-webkit-progress-bar{background:#1f041180}progress::-webkit-progress-value{background:linear-gradient(#fff,#ffcfc2);border-radius:99px}progress::-moz-progress-bar{background:var(--champ)}#result{width:auto;max-width:100%;max-height:44vh;margin:auto;border-radius:18px;display:block}
 </style>
-<dialog id="pay" aria-labelledby="payT"><div class="dlg"><h2 id="payT">5 videos for $10</h2><p>Pay once with PayPal. We'll send your code to your PayPal email address. If it hasn't arrived, email <a href="mailto:teenengineers18@gmail.com">teenengineers18@gmail.com</a>.</p>
-<a class="btn" id="paypal" target="_blank" rel="noopener">Pay $10 with PayPal</a><p class="note err" id="noPay" hidden>Payment isn't connected yet.</p><hr>
+<dialog id="pay" aria-labelledby="payT"><div class="dlg"><h2 id="payT">5 videos for $10</h2><p>Pay once with PayPal. Your code appears right after you pay. Copy it, come back to this page and enter it below. Trouble with your code? Email <a href="mailto:teenengineers18@gmail.com">teenengineers18@gmail.com</a>.</p>
+<a class="btn" id="paypal" target="_blank" rel="noopener">Get my code for $10</a><p class="note err" id="noPay" hidden>Payment isn't connected yet.</p><hr>
 <form id="codeForm"><label for="code">Already have a code?<input id="code" type="text" placeholder="NY-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"></label><p class="note err" id="codeErr" role="alert"></p><button class="btn clear">Unlock downloads</button></form><button class="link" data-close>Back to my video</button></div></dialog>
 <dialog id="make" aria-labelledby="makeT"><div class="dlg"><h2 id="makeT">Making your video</h2><progress id="bar" max="1" value="0"></progress><p id="makeMsg" aria-live="polite">Keep this page open.</p><video id="result" controls playsinline hidden></video><button class="btn" id="save" hidden>Save video</button><button class="link" id="makeClose">Cancel</button></div></dialog>
 
@@ -147,7 +147,7 @@ dialog{border:0;border-radius:34px;padding:0;width:min(480px,calc(100vw - 32px))
 <script>{
 // ---------- Shop settings: change these ----------
 const SHOP = {
-  paypal: 'https://www.paypal.com/paypalme/ranjeet808532/10USD',   // PayPal link with the price at the end
+  checkout: 'https://payhip.com/b/v2OL3',   // Payhip product page: takes the payment and gives each buyer a code
   email: 'teenengineers18@gmail.com',    // support email shown in the footer
   videosPerCode: 5
 };
@@ -225,7 +225,7 @@ const left = () => Object.values(wallet).reduce((s, u) => s + Math.max(0, SHOP.v
 function showCredit() { const n = left(), any = Object.keys(wallet).length; $('credit').textContent = n ? `${n} ${n === 1 ? 'download' : 'downloads'} left` : any ? 'All downloads used' : '5 videos for $10'; }
 function openPay() { stopSound(); $('codeErr').textContent = ''; $('pay').showModal(); }
 $('buy').onclick = $('openCode').onclick = openPay; document.querySelector('[data-close]').onclick = () => $('pay').close(); $('pay').onclose = startSound;
-if (/^https:\/\//.test(SHOP.paypal)) $('paypal').href = SHOP.paypal; else { $('paypal').hidden = true; $('noPay').hidden = false; }
+if (/^https:\/\//.test(SHOP.checkout)) $('paypal').href = SHOP.checkout; else { $('paypal').hidden = true; $('noPay').hidden = false; }
 if (SHOP.email) { const a = document.createElement('a'); a.href = 'mailto:' + SHOP.email; a.textContent = SHOP.email; $('contactLine').append('Questions? ', a); }
 $('codeForm').onsubmit = async e => {
   e.preventDefault(); const raw = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), key = raw.replace(/^(..)(....)(....)(....)$/, '$1-$2-$3-$4');
