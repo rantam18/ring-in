@@ -7,3 +7,4 @@ A New Year and Christmas video maker for small businesses, live at https://ringi
 - `scenes.js`: the video designs and music. New designs are added to the `TEMPLATES` list. A `from` date keeps one hidden until that day.
 - `lib/`: [Mediabunny](https://mediabunny.dev) and its AAC encoder (MPL-2.0), used to make the MP4.
 - Downloads are counted by a small Google Apps Script web app ("Ring In counter - do not delete"). Its address is `counter` in the shop settings. If it is removed, nobody can unlock or download.
+- `.github/workflows/watch.yml`: checks the live site every hour and opens an issue if it is down or altered.
