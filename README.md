@@ -8,3 +8,4 @@ A New Year and Christmas video maker for small businesses, live at https://ringi
 - `lib/`: [Mediabunny](https://mediabunny.dev) and its AAC encoder (MPL-2.0), used to make the MP4.
 - Downloads are counted by a small Google Apps Script web app ("Ring In counter - do not delete"). Its address is `counter` in the shop settings. If it is removed, nobody can unlock or download.
 - `.github/workflows/watch.yml`: checks the live site every hour and opens an issue if it is down or altered.
+- `tools/stamp.sh`: run before publishing, so visitors get new scripts straight away.
