@@ -5,7 +5,7 @@
 <title>Ring In video maker</title>
 <meta name="claude:search" content="A video maker for small businesses. Pick or shuffle one of ten animated New Year, Christmas and any-time templates, add a business name, message, offer, logo and colour, choose tall, square, 4:3 or wide 16:9, then unlock clean MP4 downloads with a code. Deep rose page with frosted glass panels, a glossy 3D glass 2027 and twinkling glitter. Also known as a greeting video or animated e-card maker.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf1b3b'/%3E%3Cpath d='M12 8l12 8-12 8z' fill='%23fff'/%3E%3C/svg%3E">
-<meta name="description" content="Make a New Year or Christmas video with your business logo. Preview free, then download 5 MP4 videos for $10.">
+<meta name="description" content="Make a New Year or Christmas video with your business logo. Preview free, then download 5 MP4 videos, no watermark.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a0615">
 <style>
 @font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2);font-display:swap}
@@ -46,7 +46,7 @@ p{margin:0}a{color:inherit}button,input,textarea{font:inherit;color:inherit}[hid
 <nav class="nav glass"><b>Ring In</b><a href="#shapesBand">Shapes</a><a href="#price">Price</a><a href="#faq">Questions</a><button class="btn clear" id="openCode">I have a code</button><a class="btn" href="#maker">Make a video</a></nav>
 <main>
 <section class="hero"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/hero-tall.webp"><img src="img/hero-wide.webp" alt="The number 2027 in clear pink glass, surrounded by glitter" fetchpriority="high"></picture><canvas class="glitter" data-per="5200"></canvas>
-<div class="in"><h1>New Year videos with your logo on them</h1><p>Pick a design, add your business details and watch it play. Then download the MP4 for WhatsApp, Instagram or your shop screen.</p><div class="cta"><a class="btn" href="#maker">Make my video</a><a class="btn clear" href="#price">5 for $10</a></div></div></section>
+<div class="in"><h1>New Year videos with your logo on them</h1><p>Pick a design, add your business details and watch it play. Then download the MP4 for WhatsApp, Instagram or your shop screen.</p><div class="cta"><a class="btn" href="#maker">Make my video</a><a class="btn clear" href="#price"><span>5 for <s data-was>$10</s> <b data-now>$5</b></span></a></div></div></section>
 
 <style>
 #maker{background:var(--dust),radial-gradient(60% 30% at 12% 34%,#d83c68b8,#d83c6800),radial-gradient(54% 50% at 92% 62%,#c4505cb8,#c4505c00),radial-gradient(70% 24% at 60% 26%,#8b1742,#8b174200),linear-gradient(var(--bg),#4d0c27 40%,#3a081d)}
@@ -115,8 +115,11 @@ input[type=color]{width:62px;height:46px;padding:4px;border:0;border-radius:16px
 .amount{font-weight:600;font-size:clamp(104px,16vw,200px);line-height:.86;letter-spacing:-.06em;background:linear-gradient(#fff 12%,#ffe3da 46%,#ffab9c 53%,#fff0ea 78%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .offer p{font-size:21px;margin:18px 0 24px}.offer ul{list-style:none;margin:0;padding:0}.offer li{padding:17px 0;border-top:1px solid #ffffff4d;font-size:19px}.offer li:first-child{border:0}
 @media(max-width:700px){.offer{grid-template-columns:minmax(0,1fr);border-radius:34px}}
+s{text-decoration-thickness:.07em;font-weight:500}.btn s,.dlg h2 s{opacity:.72}.btn s+b{font-weight:700}
+.offer .amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .16em}.offer .amount s{font-size:.44em;color:#ffd9cd;-webkit-text-fill-color:#ffd9cd;background:none;letter-spacing:0;opacity:.85}
+.deal{display:inline-block;margin:0 0 10px;padding:7px 16px;border-radius:99px;font-weight:600;color:var(--deep);background:linear-gradient(#fff,#ffeae3 47%,#ffcfc2 52%,#ffe7df)}.until{color:var(--dim);margin-top:-6px}
 </style>
-<section class="band" id="price"><div class="in glass offer"><canvas class="glitter" data-per="3000"></canvas><div><div class="amount">$10</div><p>5 videos, one payment. No subscription.</p><button class="btn" id="buy">Get 5 videos</button></div>
+<section class="band" id="price"><div class="in glass offer"><canvas class="glitter" data-per="3000"></canvas><div><p class="deal" data-deal>Launch price, 50% off</p><div class="amount"><s data-was>$10</s><span data-now>$5</span></div><p>5 videos, one payment. No subscription.</p><p class="until" data-deal>Until 31 January. Then $10.</p><button class="btn" id="buy">Get 5 videos</button></div>
 <ul><li>15-second MP4 with no watermark, Full HD on most devices</li><li>Every design, in every shape</li><li>Mix them any way: five designs, or one design with five offers</li><li>Your logo and photo stay on your device</li></ul></div></section>
 
 <style>
@@ -140,8 +143,8 @@ dialog{border:0;border-radius:34px;padding:0;width:min(480px,calc(100vw - 32px))
 .dlg{padding:30px;display:grid;gap:16px}.dlg h2{font-size:32px}.dlg hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:2px 0}.dlg .btn{width:100%}.dlg form{display:grid;gap:12px}.dlg .err:empty{display:none}
 #code{text-transform:uppercase;letter-spacing:.04em}progress{width:100%;height:14px;appearance:none;border:0;border-radius:99px;overflow:hidden;background:#1f041180}progress::-webkit-progress-bar{background:#1f041180}progress::-webkit-progress-value{background:linear-gradient(#fff,#ffcfc2);border-radius:99px}progress::-moz-progress-bar{background:var(--champ)}#result{width:auto;max-width:100%;max-height:44vh;margin:auto;border-radius:18px;display:block}
 </style>
-<dialog id="pay" aria-labelledby="payT"><div class="dlg"><h2 id="payT">5 videos for $10</h2><p>Pay once with PayPal. Your code appears right after you pay. Copy it, come back to this page and enter it below. Trouble with your code? Email <a href="mailto:teenengineers18@gmail.com">teenengineers18@gmail.com</a>.</p>
-<a class="btn" id="paypal" target="_blank" rel="noopener">Get my code for $10</a><p class="note err" id="noPay" hidden>Payment isn't connected yet.</p><hr>
+<dialog id="pay" aria-labelledby="payT"><div class="dlg"><h2 id="payT">5 videos for <s data-was>$10</s> <span data-now>$5</span></h2><p>Pay once with PayPal. Your code appears right after you pay. Copy it, come back to this page and enter it below. Trouble with your code? Email <a href="mailto:teenengineers18@gmail.com">teenengineers18@gmail.com</a>.</p>
+<a class="btn" id="paypal" target="_blank" rel="noopener"><span>Get my code for <span data-now>$5</span></span></a><p class="note err" id="noPay" hidden>Payment isn't connected yet.</p><hr>
 <form id="codeForm"><label for="code">Already have a code?<input id="code" type="text" placeholder="NY-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"></label><p class="note err" id="codeErr" role="alert"></p><button class="btn clear">Unlock downloads</button></form><button class="link" data-close>Back to my video</button></div></dialog>
 <dialog id="make" aria-labelledby="makeT"><div class="dlg"><h2 id="makeT">Making your video</h2><progress id="bar" max="1" value="0"></progress><p id="makeMsg" aria-live="polite">Keep this page open.</p><video id="result" controls playsinline hidden></video><button class="btn" id="save" hidden>Save video</button><button class="link" id="makeClose">Cancel</button></div></dialog>
 

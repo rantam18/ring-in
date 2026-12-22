@@ -3,6 +3,7 @@
 const SHOP = {
   checkout: 'https://payhip.com/b/v2OL3',   // Payhip product page: takes the payment and gives each buyer a code
   email: 'teenengineers18@gmail.com',    // support email shown in the footer
+  price: '$10', sale: '$5', saleEnds: '2027-01-31',   // last day of the sale. Keep the same as the sale in Payhip
   counter: 'https://script.google.com/macros/s/AKfycbyw4ATJHcMDaSXDABubn3lHyHdhJh9VyMfdabapF2R1Eag-VMIgv1Cyr7a7zEaLVybY/exec'   // keeps one shared download count per code
 };
 // -------------------------------------------------
@@ -13,6 +14,8 @@ const S = Object.assign({ tpl: 'glass', size: 'tall', ...SAMPLE, headline: null,
 let logoImg = null, photoImg = null;
 // Designs show from their own date. Christmas ones move to the end of the list once Christmas is over.
 const now = new Date(), day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-'), xmasOver = !(day.slice(5) >= '11-15' && day.slice(5) <= '12-26');
+const onSale = day <= SHOP.saleEnds, PRICE = onSale ? SHOP.sale : SHOP.price;
+document.querySelectorAll('[data-now]').forEach(e => e.textContent = PRICE); if (!onSale) document.querySelectorAll('[data-was],[data-deal]').forEach(e => e.remove());
 const isNew = x => { const d = x.added || x.from; return d && day >= d && (new Date(day) - new Date(d)) / 864e5 < 21; };
 const LIVE = TEMPLATES.filter(x => !x.from || day >= x.from).sort((a, b) => xmasOver * ((a.kind === 'Christmas') - (b.kind === 'Christmas')) || (b.from || '').localeCompare(a.from || ''));
 const T = () => LIVE.find(x => x.id === S.tpl) || LIVE[0];
@@ -77,7 +80,7 @@ pick('logo', 1000, c => logoImg = c, 'logo'); pick('photo', 2000, c => photoImg 
 let wallet = store.get('ringin.wallet', {});
 const left = () => Object.values(wallet).reduce((s, n) => s + n, 0);
 const keep = (code, n) => { wallet[code] = n; store.set('ringin.wallet', wallet); showCredit(); };
-function showCredit() { const n = left(), any = Object.keys(wallet).length; $('credit').textContent = n ? `${n} ${n === 1 ? 'download' : 'downloads'} left` : any ? 'All downloads used' : '5 videos for $10'; }
+function showCredit() { const n = left(), any = Object.keys(wallet).length; $('credit').textContent = n ? `${n} ${n === 1 ? 'download' : 'downloads'} left` : any ? 'All downloads used' : '5 videos for ' + PRICE; }
 async function ask(op, code, id) {
   for (let i = 0; ; i++) try {
     const r = await fetch(SHOP.counter, { method: 'POST', body: JSON.stringify({ op, code, id }), signal: AbortSignal.timeout(20000) }), a = await r.json(); if (a.why === 'busy') throw new Error('busy');
