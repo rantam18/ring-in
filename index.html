@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ring In video maker</title>
+<meta name="claude:search" content="A video maker for small businesses. Pick or shuffle one of ten animated New Year, Christmas and any-time templates, add a business name, message, offer, logo and colour, choose tall, square, 4:3 or wide 16:9, then unlock clean MP4 downloads with a code. Deep rose page with frosted glass panels, a glossy 3D glass 2027 and twinkling glitter. Also known as a greeting video or animated e-card maker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf1b3b'/%3E%3Cpath d='M12 8l12 8-12 8z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="Make a New Year or Christmas video with your business logo. Preview free, then download 5 MP4 videos for $10.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a0615">
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2);font-display:swap}
+@font-face{font-family:"DM Serif Display";src:url(fonts/dmserif.woff2);font-display:swap}
+@font-face{font-family:Anton;src:url(fonts/anton.woff2);font-display:swap}
+@font-face{font-family:Gabarito;font-weight:400 900;src:url(fonts/gabarito.woff2);font-display:swap}
+@font-face{font-family:Outfit;font-weight:100 900;src:url(fonts/outfit.woff2);font-display:swap}
+:root{color-scheme:dark;--bg:#2a0615;--ink:#fff7f4;--dim:#ffdcd9;--deep:#3a0a1e;--pearl:#ffe9e2;--champ:#ffd0b0}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:600;line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}h2{font-size:clamp(34px,4.6vw,58px)}
+p{margin:0}a{color:inherit}button,input,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
+.band{position:relative;padding:clamp(48px,7vw,104px) max(4vw,16px)}.in{position:relative;max-width:1180px;margin:auto}
+.glass{position:relative;border-radius:34px;background:linear-gradient(155deg,#ffffff38,#ffffff12 38%,#ffffff1c);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1.5px 1px #ffffffb0,inset 0 -1.5px 1px #ffffff40,inset 0 0 30px #ffffff14,0 34px 80px #16020bb0}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(340px circle at var(--x,20%) var(--y,-10%),#ffffff2b,#ffffff00 70%)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 30px;border:0;border-radius:99px;cursor:pointer;font-weight:600;font-size:18px;text-decoration:none;color:var(--deep);background:linear-gradient(#fff,#ffeae3 47%,#ffcfc2 52%,#ffe7df);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 6px #ff9d8f66,0 12px 32px #ff6f8f59;transition:transform .2s,box-shadow .2s}
+.btn::before{content:"";position:absolute;inset:0 auto 0 -60%;width:45%;background:linear-gradient(100deg,#fff0,#ffffffd9,#fff0);transform:skewX(-18deg);transition:left .6s}.btn:hover::before{left:125%}.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 6px #ff9d8f66,0 18px 44px #ff6f8f80}.btn:active{transform:none}
+.btn.clear{color:#fff;background:linear-gradient(#ffffff52,#ffffff1c 48%,#ffffff12 52%,#ffffff30);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 1.5px 1px #ffffffb8}
+.link{border:0;background:none;padding:10px 6px;min-height:44px;cursor:pointer;font-weight:500;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.glitter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-transparency:reduce){.glass{background:#5e1733;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.nav{position:fixed;z-index:5;top:12px;left:max(4vw,12px);right:max(4vw,12px);max-width:1180px;margin:auto;display:flex;align-items:center;gap:6px 26px;padding:7px 8px 7px 24px;border-radius:99px}
+.nav b{font-weight:600;font-size:21px;letter-spacing:-.02em;margin-right:auto}.nav a:not(.btn){text-decoration:none;font-weight:500;padding:10px 0}.nav .btn{min-height:44px;padding:6px 20px;font-size:16px}
+.hero{position:relative;height:max(620px,min(100svh,1000px));display:flex;align-items:flex-end;text-align:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#2a061500,#2a0615b8 48%,var(--bg))}
+.hero .in{z-index:2;margin:0 auto;width:100%;padding:0 max(4vw,16px) clamp(28px,5vh,60px);display:grid;gap:16px;justify-items:center}
+.hero h1{font-size:clamp(36px,min(5.7vw,7.6svh),76px);max-width:15em}.hero p{font-size:clamp(18px,1.6vw,21px);max-width:36em;color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+@media(max-aspect-ratio:11/10){.hero{background:#330a1d}.hero img{top:46px;height:72%;-webkit-mask:linear-gradient(#0000,#000 90px);mask:linear-gradient(#0000,#000 90px)}.hero::after{inset:42% 0 0;background:linear-gradient(#2a061500,#2a0615d9 46%,var(--bg) 56%)}}
+@media(max-width:760px){.nav a:not(.btn){display:none}.nav{padding-left:20px}}
+@media(max-width:480px){.nav .btn[href]{display:none}.cta .btn{flex:1 1 140px;padding:12px 16px}}
+</style>
+<nav class="nav glass"><b>Ring In</b><a href="#shapesBand">Shapes</a><a href="#price">Price</a><a href="#faq">Questions</a><button class="btn clear" id="openCode">I have a code</button><a class="btn" href="#maker">Make a video</a></nav>
+<main>
+<section class="hero"><picture><source media="(max-aspect-ratio:11/10)" srcset="img/hero-tall.webp"><img src="img/hero-wide.webp" alt="The number 2027 in clear pink glass, surrounded by glitter" fetchpriority="high"></picture><canvas class="glitter" data-per="5200"></canvas>
+<div class="in"><h1>New Year videos with your logo on them</h1><p>Pick a design, add your business details and watch it play. Then download the MP4 for WhatsApp, Instagram or your shop screen.</p><div class="cta"><a class="btn" href="#maker">Make my video</a><a class="btn clear" href="#price">5 for $10</a></div></div></section>
+
+<style>
+#maker{background:var(--dust),radial-gradient(60% 30% at 12% 34%,#d83c68b8,#d83c6800),radial-gradient(54% 50% at 92% 62%,#c4505cb8,#c4505c00),radial-gradient(70% 24% at 60% 26%,#8b1742,#8b174200),linear-gradient(var(--bg),#4d0c27 40%,#3a081d)}
+.tool{display:grid;grid-template-columns:minmax(250px,350px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.view{position:sticky;top:88px;display:grid;gap:12px}
+.bezel{padding:10px;border-radius:38px}#stage{display:block;width:100%;border-radius:29px;cursor:pointer;background:#1c040f;box-shadow:0 0 0 1px #0004}
+.play{display:flex;gap:12px;align-items:center;padding:7px;border-radius:99px}.play button{border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer;flex:none;background:linear-gradient(#ffffff45,#ffffff1f);box-shadow:inset 0 1px 1px #ffffff90}
+#seek{flex:1;accent-color:var(--champ);height:44px}
+.panel{padding:clamp(18px,2.6vw,34px);display:grid;gap:24px}
+.top{display:flex;align-items:center;gap:8px 14px;margin-bottom:-6px}.top b{font-weight:600;font-size:22px;letter-spacing:-.01em;margin-right:auto}.top .btn{min-height:46px;padding:6px 22px 6px 18px;gap:9px;font-size:17px}
+#templates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 14px}#templates button{position:relative}#templates i{position:absolute;z-index:1;top:7px;left:7px;font-style:normal;font-weight:600;font-size:13px;line-height:1;padding:5px 9px;border-radius:99px;color:var(--deep);background:linear-gradient(#fff,#ffd6c9)}
+#templates button{padding:0;border:0;background:none;cursor:pointer;font-size:14px;line-height:1.25;font-weight:500;text-align:center;display:grid;gap:9px;align-content:start}
+#templates canvas{width:100%;display:block;border-radius:15px;box-shadow:0 0 0 1px #ffffff45,0 10px 24px #16020b80;transition:transform .25s}#templates button:hover canvas{transform:translateY(-4px)}
+#templates [aria-pressed=true] canvas{box-shadow:0 0 0 3px #5b1230,0 0 0 6px var(--champ),0 12px 34px #ffb48f80}#templates small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.wide{grid-column:1/-1}
+label,.lab{display:grid;gap:7px;font-weight:500;align-content:start}
+input:not([type]),input[type=text],textarea{width:100%;min-height:50px;padding:12px 16px;border:0;border-radius:16px;background:#1f041173;font-size:17px;font-weight:400;box-shadow:inset 0 2px 7px #12010a80,inset 0 0 0 1px #ffffff38,0 1px 0 #ffffff33}textarea{resize:vertical;min-height:80px}::placeholder{color:#ffd9d7b0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button,.file{border:0;border-radius:99px;min-height:46px;padding:8px 17px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;background:linear-gradient(#ffffff33,#ffffff14);box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1px 1px #ffffff80}
+.seg [aria-pressed=true]{background:linear-gradient(#fff,#ffeae3 47%,#ffcfc2 52%,#ffe7df);color:var(--deep);font-weight:600}
+.file{position:relative}.file:focus-within{outline:3px solid var(--champ);outline-offset:3px}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+input[type=color]{width:62px;height:46px;padding:4px;border:0;border-radius:16px;background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff90;cursor:pointer}input[type=color]::-webkit-color-swatch{border:0;border-radius:12px}input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--champ)}
+.note{font-size:15px;font-weight:400;color:var(--dim)}.err{color:#ffd37a;font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-top:1px solid #ffffff33;padding-top:22px}
+@media(min-width:641px){.tool.land{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.land #templates{gap:9px}.land #templates button{font-size:13px}}
+@media(min-width:641px) and (max-width:900px){.tool{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.tool.land{grid-template-columns:minmax(0,1fr)}.land .view{position:static}.fields{grid-template-columns:minmax(0,1fr)}.play button{padding:0 13px;font-size:15px}}
+@media(max-width:820px){#templates{display:flex;overflow-x:auto;padding:8px;margin:-8px;scroll-snap-type:x proximity;scrollbar-width:none}#templates button{flex:0 0 96px;scroll-snap-align:start}}
+@media(max-width:640px){.tool{grid-template-columns:minmax(0,1fr)}.view{position:static}.bezel{width:min(68vw,290px);margin:auto}.sq .bezel{width:min(88vw,340px)}.land .bezel{width:100%;border-radius:26px;padding:8px}.land #stage{border-radius:19px}
+.fields{grid-template-columns:minmax(0,1fr)}.go{position:sticky;bottom:10px;z-index:2;flex-wrap:nowrap;border:0;margin:0 -8px -8px;padding:8px 14px 8px 8px;border-radius:99px;background:#5a1531f2;box-shadow:inset 0 1px 1px #ffffff80,0 12px 30px #16020b99}.go .btn{flex:1;padding:10px 14px}.go span{font-size:15px;line-height:1.25;max-width:8em}}
+</style>
+<section class="band" id="maker"><div class="in"><div class="tool">
+<div class="view"><div class="glass bezel"><canvas id="stage" width="540" height="960" role="img" aria-label="Preview of your video"></canvas></div>
+<div class="glass play"><button id="play">Pause</button><input id="seek" type="range" min="0" max="15" step="0.05" value="0" aria-label="Position in video"><button id="sound" aria-pressed="false">Sound off</button></div></div>
+<div class="glass panel">
+<div class="top"><b id="count">10 designs</b><button class="link" id="unshuffle" hidden>Undo</button><button class="btn" id="shuffle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5 0 5.5 10 10.5 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.5 10c1-1.7 2.2-3 4-3H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button></div>
+<div id="templates" aria-label="Designs"></div>
+<div class="fields">
+<label for="f-name">Business name<input id="f-name" type="text" maxlength="40" autocomplete="organization"></label>
+<label for="f-headline">Greeting<input id="f-headline" type="text" maxlength="40"></label>
+<label for="f-message" class="wide">Message<textarea id="f-message" maxlength="120" rows="2"></textarea></label>
+<label for="f-offer">Offer (optional)<input id="f-offer" type="text" maxlength="40"></label>
+<label for="f-contact">Website or phone<input id="f-contact" type="text" maxlength="48"></label>
+<p class="note wide" id="sample">These are sample details. Type over them with your own.</p>
+<div class="lab">Logo<div class="row"><span class="file"><span id="logoName">Add logo</span><input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Add logo"></span><button class="link" id="logoClear" hidden>Remove</button></div><label class="check" for="f-plate"><input id="f-plate" type="checkbox" checked>White card behind logo</label></div>
+<div class="lab" id="photoField" hidden>Photo<div class="row"><span class="file"><span id="photoName">Add photo</span><input id="f-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Add photo"></span><button class="link" id="photoClear" hidden>Remove</button></div></div>
+<div class="lab"><label for="f-color">Main colour</label><div class="row"><input id="f-color" type="color"><button class="link" id="colorReset">Use design's colour</button></div></div>
+<div class="lab"><span id="l-size">Shape</span><div class="row seg" id="size" role="group" aria-labelledby="l-size"><button data-v="tall">Tall 9:16</button><button data-v="square">Square 1:1</button><button data-v="standard">Standard 4:3</button><button data-v="wide">Wide 16:9</button></div></div>
+<div class="lab"><span id="l-music">Music</span><div class="row seg" id="music" role="group" aria-labelledby="l-music"><button data-v="auld">Auld Lang Syne</button><button data-v="party">Party beat</button><button data-v="jingle">Jingle Bells</button><button data-v="none">None</button></div></div>
+</div>
+<p class="err" id="support" hidden>This browser can't make MP4 files. Please open this page in an up-to-date Chrome, Edge or Safari before you buy.</p>
+<div class="go"><button class="btn" id="download">Download MP4</button><span id="credit" aria-live="polite"></span></div>
+</div></div></div></section>
+
+<style>
+#shapesBand{background:var(--dust),radial-gradient(50% 44% at 78% 50%,#ff9d86a8,#ff9d8600),radial-gradient(56% 44% at 20% 54%,#c22f5ab0,#c22f5a00),linear-gradient(#3a081d,#5d1130 50%,#3a081d)}#shapesBand .in{display:grid;gap:clamp(24px,3vw,40px)}
+#shapes{display:flex;flex-wrap:wrap;gap:14px}#shapes button{align-content:start;flex:var(--r) 1 calc(var(--r)*100px);border:0;border-radius:26px;padding:9px 9px 14px;text-align:left;cursor:pointer;display:grid;gap:1px;background:linear-gradient(155deg,#ffffff40,#ffffff14 45%,#ffffff24);box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1.5px 1px #ffffffb0,0 24px 50px #16020b80;transition:transform .25s}#shapes button:hover{transform:translateY(-6px)}
+#shapes canvas{width:100%;display:block;border-radius:18px;margin-bottom:9px}#shapes b{font-weight:600;padding:0 7px}#shapes small{font-size:14px;padding:0 7px;color:var(--dim)}
+@media(max-width:640px){#shapes{gap:10px}#shapes button{flex-basis:calc(var(--r)*92px);border-radius:20px;padding:7px 7px 11px}#shapes canvas{border-radius:14px}#shapes b{font-size:15px;padding:0 3px}#shapes b{line-height:1.2}#shapes small{display:none}}
+</style>
+<section class="band" id="shapesBand"><div class="in"><h2>One design, four shapes</h2><div id="shapes"></div></div></section>
+
+<style>
+#price{background:radial-gradient(34% 46% at 14% 44%,#c9365f,#c9365f00),radial-gradient(36% 46% at 88% 56%,#a8434c,#a8434c00),linear-gradient(#3a081d,#2a0615)}
+.offer{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,5vw,68px);border-radius:46px}.offer>div,.offer>ul{position:relative;z-index:1}
+.amount{font-weight:600;font-size:clamp(104px,16vw,200px);line-height:.86;letter-spacing:-.06em;background:linear-gradient(#fff 12%,#ffe3da 46%,#ffab9c 53%,#fff0ea 78%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.offer p{font-size:21px;margin:18px 0 24px}.offer ul{list-style:none;margin:0;padding:0}.offer li{padding:17px 0;border-top:1px solid #ffffff4d;font-size:19px}.offer li:first-child{border:0}
+@media(max-width:700px){.offer{grid-template-columns:minmax(0,1fr);border-radius:34px}}
+</style>
+<section class="band" id="price"><div class="in glass offer"><canvas class="glitter" data-per="3000"></canvas><div><div class="amount">$10</div><p>5 videos, one payment. No subscription.</p><button class="btn" id="buy">Get 5 videos</button></div>
+<ul><li>15-second MP4 with no watermark, Full HD on most devices</li><li>Every design, in every shape</li><li>Mix them any way: five designs, or one design with five offers</li><li>Your logo and photo stay on your device</li></ul></div></section>
+
+<style>
+#faq{background:var(--dust),radial-gradient(60% 46% at 80% 54%,#8b1a42,#8b1a4200),var(--bg)}#faq .in{display:grid;gap:clamp(24px,3vw,40px)}#faq dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,5vw,72px);margin:0;padding:clamp(24px,4vw,52px)}#faq dt{font-weight:600;font-size:21px;letter-spacing:-.01em}#faq dd{margin:6px 0 0;color:var(--dim)}
+footer{background:#1c030e}footer.band{padding-block:34px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:640px){#faq dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="in"><h2>Before you buy</h2><dl class="glass">
+<div><dt>How do I get my code?</dt><dd>Pay with PayPal. We send a code to your PayPal email address once we see the payment. Enter it here to unlock 5 downloads.</dd></div>
+<div><dt>Can I check the video first?</dt><dd>Yes. The preview shows the whole video with your details, with a watermark. The MP4 you download has none.</dd></div>
+<div><dt>Will there be new designs?</dt><dd>Yes, new ones appear here through the year. Your code works on any design on the page.</dd></div>
+<div><dt>What does Shuffle do?</dt><dd>It picks a random design and colour for you. Your words, logo and shape stay the same.</dd></div>
+<div><dt>Which device should I use?</dt><dd>Use the same browser for all 5 videos, because your remaining downloads are counted there. A recent Chrome, Edge or Safari works best.</dd></div>
+<div><dt>Can I use the music in my posts?</dt><dd>Yes. The tunes are traditional or made for this site, and the recordings are our own.</dd></div>
+</dl></div></section>
+</main>
+<footer class="band"><div class="in"><span>Ring In</span><span id="contactLine"></span></div></footer>
+
+<style>
+dialog{border:0;border-radius:34px;padding:0;width:min(480px,calc(100vw - 32px));color:var(--ink);background:linear-gradient(155deg,#a4345af2,#6d1737f5 45%,#7f2044f2);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 1.5px 1px #ffffffc0,0 40px 100px #12010acc}dialog::backdrop{background:#1c030ec7}
+.dlg{padding:30px;display:grid;gap:16px}.dlg h2{font-size:32px}.dlg hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:2px 0}.dlg .btn{width:100%}.dlg form{display:grid;gap:12px}.dlg .err:empty{display:none}
+#code{text-transform:uppercase;letter-spacing:.04em}progress{width:100%;height:14px;appearance:none;border:0;border-radius:99px;overflow:hidden;background:#1f041180}progress::-webkit-progress-bar{background:#1f041180}progress::-webkit-progress-value{background:linear-gradient(#fff,#ffcfc2);border-radius:99px}progress::-moz-progress-bar{background:var(--champ)}#result{width:auto;max-width:100%;max-height:44vh;margin:auto;border-radius:18px;display:block}
+</style>
+<dialog id="pay" aria-labelledby="payT"><div class="dlg"><h2 id="payT">5 videos for $10</h2><p>Pay once with PayPal. We'll send your code to your PayPal email address. If it hasn't arrived, email <a href="mailto:teenengineers18@gmail.com">teenengineers18@gmail.com</a>.</p>
+<a class="btn" id="paypal" target="_blank" rel="noopener">Pay $10 with PayPal</a><p class="note err" id="noPay" hidden>Payment isn't connected yet.</p><hr>
+<form id="codeForm"><label for="code">Already have a code?<input id="code" type="text" placeholder="NY-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"></label><p class="note err" id="codeErr" role="alert"></p><button class="btn clear">Unlock downloads</button></form><button class="link" data-close>Back to my video</button></div></dialog>
+<dialog id="make" aria-labelledby="makeT"><div class="dlg"><h2 id="makeT">Making your video</h2><progress id="bar" max="1" value="0"></progress><p id="makeMsg" aria-live="polite">Keep this page open.</p><video id="result" controls playsinline hidden></video><button class="btn" id="save" hidden>Save video</button><button class="link" id="makeClose">Cancel</button></div></dialog>
+
+<script src="scenes.js"></script><script src="codes.js"></script>
+<script>{
+// ---------- Shop settings: change these ----------
+const SHOP = {
+  paypal: 'https://www.paypal.com/paypalme/ranjeet808532/10USD',   // PayPal link with the price at the end
+  email: 'teenengineers18@gmail.com',    // support email shown in the footer
+  videosPerCode: 5
+};
+// -------------------------------------------------
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const SAMPLE = { name: 'Harbour Bakes', offer: '20% off all January', contact: 'harbourbakes.example' };
+const S = Object.assign({ tpl: 'glass', size: 'tall', ...SAMPLE, headline: null, message: null, color: null, music: null, plate: true }, store.get('ringin.draft', {}));
+let logoImg = null, photoImg = null;
+// Designs show from their own date. Christmas ones move to the end of the list once Christmas is over.
+const now = new Date(), day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-'), xmasOver = !(day.slice(5) >= '11-15' && day.slice(5) <= '12-26');
+const isNew = x => { const d = x.added || x.from; return d && day >= d && (new Date(day) - new Date(d)) / 864e5 < 21; };
+const LIVE = TEMPLATES.filter(x => !x.from || day >= x.from).sort((a, b) => xmasOver * ((a.kind === 'Christmas') - (b.kind === 'Christmas')) || (b.from || '').localeCompare(a.from || ''));
+const T = () => LIVE.find(x => x.id === S.tpl) || LIVE[0];
+const data = (x = T()) => ({ name: S.name.trim(), headline: (S.headline ?? x.headline).trim(), message: (S.message ?? x.message).trim(), offer: S.offer.trim(), contact: S.contact.trim(), color: S.color || x.color, logo: logoImg, photo: photoImg, plate: S.plate });
+const musicOf = () => S.music || T().music, SIZES = { tall: [1080, 1920], square: [1080, 1080], standard: [1440, 1080], wide: [1920, 1080] }, dims = () => SIZES[S.size] || SIZES.tall;
+
+// Preview
+const cv = $('stage'), cx = cv.getContext('2d');
+let time = 0, playing = !still, last = 0;
+function mark(c, w, h) { c.save(); c.globalAlpha = .34; c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 2; c.font = '800 74px Gabarito, sans-serif'; c.textAlign = 'center'; c.translate(w / 2, h / 2); c.rotate(-.42); for (let y = -1200; y <= 1200; y += 300) for (let x = -1400; x <= 1400; x += 700) { const xx = x + (y / 300 % 2) * 180; c.strokeText('PREVIEW', xx, y); c.fillText('PREVIEW', xx, y); } c.restore(); }
+function paint() { const [w, h] = dims(); if (cv.width !== w / 2 || cv.height !== h / 2) { cv.width = w / 2; cv.height = h / 2; } cv.classList.toggle('sq', w === h); document.querySelector('.tool').classList.toggle('land', w > h); cx.save(); cx.scale(.5, .5); T().draw(cx, w, h, time, data()); mark(cx, w, h); cx.restore(); if (document.activeElement !== $('seek') || playing) $('seek').value = time; }
+function loop(now) { if (playing && !$('make').open) { time += Math.min(.1, (now - last) / 1000); if (time >= DUR) { time = 0; if (snd.on) startSound(); } paint(); } last = now; requestAnimationFrame(loop); }
+const snd = { on: false, ac: null, src: null };
+function stopSound() { try { snd.src?.stop(); } catch {} snd.src = null; }
+async function startSound() { stopSound(); if (!snd.on || !playing) return; const kind = musicOf(), buf = await makeMusic(kind); if (!buf || !snd.on || !playing || kind !== musicOf()) return; stopSound(); snd.src = snd.ac.createBufferSource(); snd.src.buffer = buf; snd.src.connect(snd.ac.destination); snd.src.start(0, Math.min(time, DUR - .1)); }
+function setPlay(v) { playing = v; $('play').textContent = v ? 'Pause' : 'Play'; v ? startSound() : stopSound(); }
+$('play').onclick = cv.onclick = () => setPlay(!playing);
+$('seek').oninput = e => { setPlay(false); time = +e.target.value; paint(); };
+$('sound').onclick = () => { snd.on = !snd.on; $('sound').textContent = snd.on ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', snd.on); if (snd.on) { snd.ac ||= new AudioContext(); snd.ac.resume(); if (!playing) setPlay(true); else startSound(); } else stopSound(); };
+
+// Editor
+$('templates').innerHTML = LIVE.map(x => `<button data-t="${x.id}">${isNew(x) ? '<i>New</i>' : ''}<canvas width="162" height="288"></canvas><span>${x.name}<small>${x.kind}</small></span></button>`).join('');
+$('count').textContent = `${LIVE.length} designs`;
+function thumbs() { document.querySelectorAll('#templates button').forEach(b => { const x = TEMPLATES.find(q => q.id === b.dataset.t), c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.15, .15); x.draw(c, 1080, 1920, x.still, data(x)); c.restore(); }); shapes(); }
+function shapes() { document.querySelectorAll('#shapes button').forEach(b => { const [w, h] = SIZES[b.dataset.v], c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.4, .4); T().draw(c, w, h, T().still, data()); mark(c, w, h); c.restore(); }); }
+let tt; const later = () => { clearTimeout(tt); tt = setTimeout(thumbs, 250); };
+function sync(fields) {
+  const d = T(); document.querySelectorAll('#templates button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === d.id));
+  if (fields) { $('f-name').value = S.name; $('f-headline').value = S.headline ?? d.headline; $('f-message').value = S.message ?? d.message; $('f-offer').value = S.offer; $('f-contact').value = S.contact; $('f-plate').checked = S.plate; }
+  $('f-color').value = S.color || d.color; $('colorReset').hidden = !S.color; $('photoField').hidden = !d.photo;
+  $('size').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.size)); $('music').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === musicOf()));
+  $('sample').hidden = S.name !== SAMPLE.name && S.contact !== SAMPLE.contact; store.set('ringin.draft', S); if (!playing) paint();
+}
+$('shapes').innerHTML = [['tall', 'Tall 9:16', 'Reels and Stories'], ['square', 'Square 1:1', 'Feed posts'], ['standard', 'Standard 4:3', 'Projectors'], ['wide', 'Wide 16:9', 'YouTube and TV']].map(([v, n, u]) => { const [w, h] = SIZES[v]; return `<button data-v="${v}" style="--r:${w / h}"><canvas width="${w * .4}" height="${h * .4}"></canvas><b>${n}</b><small>${u}</small></button>`; }).join('');
+$('shapes').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.size = b.dataset.v; sync(); paint(); $('maker').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
+// Shuffle: a random design in a random matching colour. Words, logo and shape stay as they are.
+let before = null, spinning = 0;
+function show(id, color) { S.tpl = id; S.color = color; S.music = null; time = still ? T().still : 0; sync(true); shapes(); const b = document.querySelector(`#templates [data-t="${id}"]`), box = $('templates'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + b.clientWidth / 2, behavior: still ? 'auto' : 'smooth' }); startSound(); }
+$('shuffle').onclick = () => {
+  if (spinning) return; before = { tpl: T().id, color: S.color }; const pool = LIVE.filter(x => x.id !== T().id), x = pool[Math.floor(Math.random() * pool.length)], cs = x.colors || [x.color], col = cs[Math.floor(Math.random() * cs.length)], end = () => { spinning = 0; $('unshuffle').hidden = false; show(x.id, col === x.color ? null : col); thumbs(); };
+  if (still) return end(); let n = 0; spinning = setInterval(() => { document.querySelectorAll('#templates button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === pool[(n * 3) % pool.length].id)); if (++n > 7) { clearInterval(spinning); end(); } }, 80);
+};
+$('unshuffle').onclick = () => { if (!before) return; show(before.tpl, before.color); thumbs(); $('unshuffle').hidden = true; };
+$('templates').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.tpl = b.dataset.t; time = still ? T().still : 0; sync(true); shapes(); startSound(); };
+for (const k of ['name', 'headline', 'message', 'offer', 'contact']) $('f-' + k).oninput = e => { S[k] = e.target.value; if (!playing || k === 'headline' || k === 'message') { if (time > 7 || time < 4.5) { time = T().still; } } else if (time < 11.5) time = 11.5; sync(); later(); };
+$('f-color').oninput = e => { S.color = e.target.value; sync(); later(); }; $('colorReset').onclick = () => { S.color = null; sync(); thumbs(); };
+$('f-plate').onchange = e => { S.plate = e.target.checked; sync(); thumbs(); };
+$('size').onclick = e => { const v = e.target.dataset.v; if (v) { S.size = v; sync(); paint(); } };
+$('music').onclick = e => { const v = e.target.dataset.v; if (v) { S.music = v; sync(); startSound(); } };
+async function readImage(file, max) {
+  const url = URL.createObjectURL(file), im = new Image(); im.src = url;
+  try { await im.decode(); } catch { URL.revokeObjectURL(url); return null; }
+  const w = im.naturalWidth || 800, h = im.naturalHeight || 800, k = Math.min(file.type.includes('svg') ? max / Math.max(w, h) : 1, max / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, w * k); c.height = Math.max(1, h * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); return c;
+}
+const pick = (id, max, set, word) => {
+  $('f-' + id).onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const c = await readImage(f, max); $(id + 'Name').textContent = c ? 'Change ' + word : "Couldn't open that. Try a PNG or JPG"; if (!c) return; set(c); $(id + 'Clear').hidden = false; time = id === 'logo' ? 12 : 5; thumbs(); paint(); };
+  $(id + 'Clear').onclick = () => { set(null); $(id + 'Name').textContent = 'Add ' + word; $(id + 'Clear').hidden = true; thumbs(); paint(); };
+};
+pick('logo', 1000, c => logoImg = c, 'logo'); pick('photo', 2000, c => photoImg = c, 'photo');
+
+// Codes: each one gives 5 downloads, counted in this browser
+let wallet = store.get('ringin.codes', {});
+const left = () => Object.values(wallet).reduce((s, u) => s + Math.max(0, SHOP.videosPerCode - u), 0);
+function showCredit() { const n = left(), any = Object.keys(wallet).length; $('credit').textContent = n ? `${n} ${n === 1 ? 'download' : 'downloads'} left` : any ? 'All downloads used' : '5 videos for $10'; }
+function openPay() { stopSound(); $('codeErr').textContent = ''; $('pay').showModal(); }
+$('buy').onclick = $('openCode').onclick = openPay; document.querySelector('[data-close]').onclick = () => $('pay').close(); $('pay').onclose = startSound;
+if (/^https:\/\//.test(SHOP.paypal)) $('paypal').href = SHOP.paypal; else { $('paypal').hidden = true; $('noPay').hidden = false; }
+if (SHOP.email) { const a = document.createElement('a'); a.href = 'mailto:' + SHOP.email; a.textContent = SHOP.email; $('contactLine').append('Questions? ', a); }
+$('codeForm').onsubmit = async e => {
+  e.preventDefault(); const raw = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), key = raw.replace(/^(..)(....)(....)(....)$/, '$1-$2-$3-$4');
+  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+  if (!CODE_HASHES.has(hash)) return $('codeErr').textContent = "That code isn't right. Check it against the one we sent you.";
+  if ((wallet[hash] ?? 0) >= SHOP.videosPerCode) return $('codeErr').textContent = 'All 5 downloads on this code have been used.';
+  wallet[hash] ??= 0; store.set('ringin.codes', wallet); $('code').value = ''; showCredit(); $('pay').close();
+};
+
+// MP4 export, done in the visitor's own browser
+const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.append(s); });
+let cancelled = false, file = null, saver = null;
+window.claude?.use?.('downloads').then(d => saver = d);
+async function render(progress) {
+  if (!window.Mediabunny) await script('lib/mediabunny.js'); const M = window.Mediabunny, [w, h] = dims(), bitrate = 7e6;
+  await Promise.all(['Shrikhand', '"DM Serif Display"', 'Anton', '700 40px Gabarito', '600 40px Outfit'].map(f => document.fonts.load(f.includes('px') ? f : `40px ${f}`)));
+  await loadArt(); let k = 1; if (!await M.canEncodeVideo('avc', { width: w, height: h, bitrate })) { k = 2 / 3; if (!await M.canEncodeVideo('avc', { width: w * k, height: h * k, bitrate })) throw new Error('unsupported'); }
+  const music = await makeMusic(musicOf()); if (music && !await M.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: 44100, bitrate: 160000 })) { await script('lib/aac-encoder.js'); window.MediabunnyAacEncoder.registerAacEncoder(); }
+  const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d', { alpha: false }), d = data(), tpl = T(), target = new M.BufferTarget(), out = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
+  const v = new M.CanvasSource(c, { codec: 'avc', bitrate, keyFrameInterval: 2 }); out.addVideoTrack(v, { frameRate: FPS }); let a; if (music) { a = new M.AudioBufferSource({ codec: 'aac', bitrate: 160000 }); out.addAudioTrack(a); }
+  await out.start(); if (a) { await a.add(music); a.close(); }
+  for (let i = 0, n = DUR * FPS; i < n; i++) { if (cancelled) { await out.cancel(); return null; } g.save(); g.scale(k, k); tpl.draw(g, w, h, i / FPS, d); g.restore(); await v.add(i / FPS, 1 / FPS); if (i % 6 === 0) { progress(i / n); await new Promise(r => setTimeout(r)); } }
+  v.close(); await out.finalize(); return new Blob([target.buffer], { type: 'video/mp4' });
+}
+async function save() {
+  if (!file) return; if (saver) { try { await saver.save({ filename: file.name, data: file.blob }); } catch { $('makeMsg').textContent = 'The file was not saved. Press Save video to try again.'; } return; }
+  const a = document.createElement('a'); a.href = file.url; a.download = file.name; document.body.append(a); a.click(); a.remove();
+}
+$('save').onclick = save;
+$('download').onclick = async () => {
+  if (!left()) return openPay(); stopSound(); cancelled = false; $('makeT').textContent = 'Making your video'; $('makeMsg').textContent = 'Keep this page open.'; $('makeClose').textContent = 'Cancel'; $('bar').hidden = false; $('bar').value = 0; $('save').hidden = $('result').hidden = true; $('make').showModal();
+  try {
+    const blob = await render(p => $('bar').value = p); if (!blob) return; const key = Object.keys(wallet).find(q => wallet[q] < SHOP.videosPerCode); wallet[key]++; store.set('ringin.codes', wallet); showCredit();
+    if (file) URL.revokeObjectURL(file.url); file = { blob, url: URL.createObjectURL(blob), name: `${(S.name || 'video').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video'}-${S.tpl}-${S.size}.mp4` };
+    $('bar').hidden = true; $('makeT').textContent = 'Your video is ready'; $('makeMsg').textContent = `Save it now. ${left()} left on your code.`; $('makeClose').textContent = 'Done'; $('result').src = file.url + '#t=' + T().still; $('result').hidden = $('save').hidden = false; $('save').focus();
+  } catch (err) { console.error(err); $('bar').hidden = true; $('makeT').textContent = "That didn't work"; $('makeMsg').textContent = err.message === 'unsupported' ? "This browser can't make MP4 files. Open this page in Chrome, Edge or Safari. No download was used." : 'The video could not be made. No download was used, so please try again.'; $('makeClose').textContent = 'Close'; }
+};
+$('makeClose').onclick = () => $('make').close(); $('make').onclose = () => { cancelled = true; $('result').pause(); startSound(); };
+if (typeof VideoEncoder === 'undefined') $('support').hidden = false; else VideoEncoder.isConfigSupported({ codec: 'avc1.42001f', width: 720, height: 1280, bitrate: 5e6, framerate: 30 }).then(r => $('support').hidden = r.supported, () => $('support').hidden = false);
+
+if (still) { time = T().still; setPlay(false); } sync(true); showCredit(); paint(); thumbs(); document.fonts.ready.then(() => Promise.all(['40px Shrikhand', '40px "DM Serif Display"', '40px Anton', '600 40px Outfit'].map(f => document.fonts.load(f)))).then(() => { thumbs(); paint(); }); loadArt().then(() => { thumbs(); paint(); }); requestAnimationFrame(n => { last = n; loop(n); });
+
+// Glitter: each flake flashes as it catches the light, and moving the pointer or scrolling tilts that light
+const spark = sparkle();
+let tilt = 0, aim = 0; addEventListener('pointermove', e => { aim = e.clientX / innerWidth * 5 + e.clientY / innerHeight * 3; const g = e.target.closest?.('.glass'); if (g && e.pointerType === 'mouse') { const b = g.getBoundingClientRect(); g.style.setProperty('--x', e.clientX - b.left + 'px'); g.style.setProperty('--y', e.clientY - b.top + 'px'); } }, { passive: true });
+const fields = [...document.querySelectorAll('.glitter')].map((el, k) => ({ el, c: el.getContext('2d'), seed: k * 97 + 5, on: false, f: [] }));
+const fit = f => { const b = el => el.getBoundingClientRect(), { width: w, height: h } = b(f.el), d = Math.min(devicePixelRatio || 1, 1.5), q = rng(f.seed), n = Math.min(260, Math.round(w * h / +f.el.dataset.per)); f.el.width = w * d; f.el.height = h * d; f.d = d; f.w = w; f.h = h; f.f = Array.from({ length: n }, () => ({ x: q() * w, y: q() * h, s: 7 + q() ** 3 * 34, p: q() * TAU, v: .5 + q() * 1.1, k: .6 + q() * 1.6 })); shine(f, 0); };
+function shine(f, t) { const c = f.c; c.setTransform(f.d, 0, 0, f.d, 0, 0); c.clearRect(0, 0, f.w, f.h); c.globalCompositeOperation = 'lighter'; for (const q of f.f) { const a = Math.max(0, Math.sin(q.p + t * q.v + (tilt + scrollY * .006) * q.k)) ** 9; if (a < .02) continue; c.globalAlpha = a; const s = q.s * (.6 + a * .5); c.drawImage(spark, q.x - s / 2, q.y - s / 2, s, s); } }
+const seen = new IntersectionObserver(es => es.forEach(e => fields.find(f => f.el === e.target).on = e.isIntersecting)); fields.forEach(f => { seen.observe(f.el); new ResizeObserver(() => fit(f)).observe(f.el); });
+let lastShine = 0; const glint = n => { if (n - lastShine > 32 && !$('make').open && !document.hidden) { lastShine = n; tilt += (aim - tilt) * .06; fields.forEach(f => f.on && shine(f, n / 1000)); } requestAnimationFrame(glint); }; if (!still) requestAnimationFrame(glint);
+// Fine glitter dust for the page background, drawn once
+{ const c = document.createElement('canvas'); c.width = c.height = 700; const g = c.getContext('2d'), q = rng(41); for (let i = 0; i < 620; i++) { g.save(); g.translate(q() * 700, q() * 700); g.rotate(q() * 6); g.globalAlpha = .1 + q() ** 3 * .75; g.fillStyle = ['#ffd9bd', '#ffb0bf', '#fff'][i % 3]; const s = .6 + q() ** 4 * 2.2; g.scale(1, .5 + q() * .5); g.beginPath(); for (let k = 0; k < 6; k++) g.lineTo(Math.cos(k * TAU / 6) * s, Math.sin(k * TAU / 6) * s); g.fill(); g.restore(); } document.documentElement.style.setProperty('--dust', `url(${c.toDataURL()})`); }
+}</script></body></html>
