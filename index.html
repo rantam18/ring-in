@@ -104,10 +104,10 @@ input[type=color]{width:62px;height:46px;padding:4px;border:0;border-radius:16px
 <style>
 #shapesBand{background:var(--dust),radial-gradient(50% 44% at 78% 50%,#ff9d86a8,#ff9d8600),radial-gradient(56% 44% at 20% 54%,#c22f5ab0,#c22f5a00),linear-gradient(#3a081d,#5d1130 50%,#3a081d)}#shapesBand .in{display:grid;gap:clamp(24px,3vw,40px)}
 #shapes{display:flex;flex-wrap:wrap;gap:14px}#shapes button{align-content:start;flex:var(--r) 1 calc(var(--r)*100px);border:0;border-radius:26px;padding:9px 9px 14px;text-align:left;cursor:pointer;display:grid;gap:1px;background:linear-gradient(155deg,#ffffff40,#ffffff14 45%,#ffffff24);box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1.5px 1px #ffffffb0,0 24px 50px #16020b80;transition:transform .25s}#shapes button:hover{transform:translateY(-6px)}
-#shapes canvas{width:100%;display:block;border-radius:18px;margin-bottom:9px}#shapes b{font-weight:600;padding:0 7px}#shapes small{font-size:14px;padding:0 7px;color:var(--dim)}
+#shapes canvas{width:100%;display:block;transition:opacity .3s;border-radius:18px;margin-bottom:9px}#shapes b{font-weight:600;padding:0 7px}#shapes small{font-size:14px;padding:0 7px;color:var(--dim)}
 @media(max-width:640px){#shapes{gap:10px}#shapes button{flex-basis:calc(var(--r)*92px);border-radius:20px;padding:7px 7px 11px}#shapes canvas{border-radius:14px}#shapes b{font-size:15px;padding:0 3px}#shapes b{line-height:1.2}#shapes small{display:none}}
 </style>
-<section class="band" id="shapesBand"><div class="in"><h2>One design, four shapes</h2><div id="shapes"></div></div></section>
+<section class="band" id="shapesBand"><div class="in"><h2>Every design, four shapes</h2><div id="shapes"></div></div></section>
 
 <style>
 #price{background:radial-gradient(34% 46% at 14% 44%,#c9365f,#c9365f00),radial-gradient(36% 46% at 88% 56%,#a8434c,#a8434c00),linear-gradient(#3a081d,#2a0615)}
@@ -149,4 +149,4 @@ dialog{border:0;border-radius:34px;padding:0;width:min(480px,calc(100vw - 32px))
 <dialog id="make" aria-labelledby="makeT"><div class="dlg"><h2 id="makeT">Making your video</h2><progress id="bar" max="1" value="0"></progress><p id="makeMsg" aria-live="polite">Keep this page open.</p><video id="result" controls playsinline hidden></video><button class="btn" id="save" hidden>Save video</button><button class="link" id="makeClose">Cancel</button></div></dialog>
 
 <script src="scenes.js?v=38426583"></script>
-<script src="app.js?v=84803b80"></script></body></html>
+<script src="app.js?v=9de3dfc4"></script></body></html>

@@ -27,7 +27,8 @@ const cv = $('stage'), cx = cv.getContext('2d');
 let time = 0, playing = !still, last = 0;
 function mark(c, w, h) { c.save(); c.globalAlpha = .34; c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 2; c.font = '800 74px Gabarito, sans-serif'; c.textAlign = 'center'; c.translate(w / 2, h / 2); c.rotate(-.42); for (let y = -1200; y <= 1200; y += 300) for (let x = -1400; x <= 1400; x += 700) { const xx = x + (y / 300 % 2) * 180; c.strokeText('PREVIEW', xx, y); c.fillText('PREVIEW', xx, y); } c.restore(); }
 function paint() { const [w, h] = dims(); if (cv.width !== w / 2 || cv.height !== h / 2) { cv.width = w / 2; cv.height = h / 2; } cv.classList.toggle('sq', w === h); document.querySelector('.tool').classList.toggle('land', w > h); cx.save(); cx.scale(.5, .5); T().draw(cx, w, h, time, data()); mark(cx, w, h); cx.restore(); if (document.activeElement !== $('seek') || playing) $('seek').value = time; }
-function loop(now) { if (playing && !$('make').open) { time += Math.min(.1, (now - last) / 1000); if (time >= DUR) { time = 0; if (snd.on) startSound(); } paint(); } last = now; requestAnimationFrame(loop); }
+let stageSeen = true; new IntersectionObserver(e => stageSeen = e[e.length - 1].isIntersecting).observe(cv);   // no drawing while the player is off screen
+function loop(now) { if (playing && !$('make').open) { time += Math.min(.1, (now - last) / 1000); if (time >= DUR) { time = 0; if (snd.on) startSound(); } if (stageSeen) paint(); } last = now; requestAnimationFrame(loop); }
 const snd = { on: false, ac: null, src: null };
 function stopSound() { try { snd.src?.stop(); } catch {} snd.src = null; }
 async function startSound() { stopSound(); if (!snd.on || !playing) return; const kind = musicOf(), buf = await makeMusic(kind); if (!buf || !snd.on || !playing || kind !== musicOf()) return; stopSound(); snd.src = snd.ac.createBufferSource(); snd.src.buffer = buf; snd.src.connect(snd.ac.destination); snd.src.start(0, Math.min(time, DUR - .1)); }
@@ -39,8 +40,8 @@ $('sound').onclick = () => { snd.on = !snd.on; $('sound').textContent = snd.on ?
 // Editor
 $('templates').innerHTML = LIVE.map(x => `<button data-t="${x.id}">${isNew(x) ? '<i>New</i>' : ''}<canvas width="162" height="288"></canvas><span>${x.name}<small>${x.kind}</small></span></button>`).join('');
 $('count').textContent = `${LIVE.length} designs`;
-function thumbs() { document.querySelectorAll('#templates button').forEach(b => { const x = TEMPLATES.find(q => q.id === b.dataset.t), c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.15, .15); x.draw(c, 1080, 1920, x.still, data(x)); c.restore(); }); shapes(); }
-function shapes() { document.querySelectorAll('#shapes button').forEach(b => { const [w, h] = SIZES[b.dataset.v], c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.4, .4); T().draw(c, w, h, T().still, data()); c.restore(); }); }
+function thumbs() { document.querySelectorAll('#templates button').forEach(b => { const x = TEMPLATES.find(q => q.id === b.dataset.t), c = b.querySelector('canvas').getContext('2d'); c.save(); c.scale(.15, .15); x.draw(c, 1080, 1920, x.still, data(x)); c.restore(); }); }
+
 let tt; const later = () => { clearTimeout(tt); tt = setTimeout(thumbs, 250); };
 function sync(fields) {
   const d = T(); document.querySelectorAll('#templates button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === d.id));
@@ -53,13 +54,13 @@ $('shapes').innerHTML = [['tall', 'Tall 9:16', 'Reels and Stories'], ['square', 
 $('shapes').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.size = b.dataset.v; sync(); paint(); $('maker').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
 // Shuffle: a random design in a random matching colour. Words, logo and shape stay as they are.
 let before = null, spinning = 0;
-function show(id, color) { S.tpl = id; S.color = color; S.music = null; time = still ? T().still : 0; sync(true); shapes(); const b = document.querySelector(`#templates [data-t="${id}"]`), box = $('templates'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + b.clientWidth / 2, behavior: still ? 'auto' : 'smooth' }); startSound(); }
+function show(id, color) { S.tpl = id; S.color = color; S.music = null; time = still ? T().still : 0; sync(true); const b = document.querySelector(`#templates [data-t="${id}"]`), box = $('templates'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + b.clientWidth / 2, behavior: still ? 'auto' : 'smooth' }); startSound(); }
 $('shuffle').onclick = () => {
   if (spinning) return; before = { tpl: T().id, color: S.color }; const pool = LIVE.filter(x => x.id !== T().id), x = pool[Math.floor(Math.random() * pool.length)], cs = x.colors || [x.color], col = cs[Math.floor(Math.random() * cs.length)], end = () => { spinning = 0; $('unshuffle').hidden = false; show(x.id, col === x.color ? null : col); thumbs(); };
   if (still) return end(); let n = 0; spinning = setInterval(() => { document.querySelectorAll('#templates button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === pool[(n * 3) % pool.length].id)); if (++n > 7) { clearInterval(spinning); end(); } }, 80);
 };
 $('unshuffle').onclick = () => { if (!before) return; show(before.tpl, before.color); thumbs(); $('unshuffle').hidden = true; };
-$('templates').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.tpl = b.dataset.t; time = still ? T().still : 0; sync(true); shapes(); startSound(); };
+$('templates').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.tpl = b.dataset.t; time = still ? T().still : 0; sync(true); startSound(); };
 for (const k of ['name', 'headline', 'message', 'offer', 'contact']) $('f-' + k).oninput = e => { S[k] = e.target.value; if (!playing || k === 'headline' || k === 'message') { if (time > 7 || time < 4.5) { time = T().still; } } else if (time < 11.5) time = 11.5; sync(); later(); };
 $('f-color').oninput = e => { S.color = e.target.value; sync(); later(); }; $('colorReset').onclick = () => { S.color = null; sync(); thumbs(); };
 $('f-plate').onchange = e => { S.plate = e.target.checked; sync(); thumbs(); };
@@ -138,6 +139,24 @@ $('makeClose').onclick = () => $('make').close(); $('make').oncancel = e => { if
 if (typeof VideoEncoder === 'undefined') $('support').hidden = false; else VideoEncoder.isConfigSupported({ codec: 'avc1.42001f', width: 720, height: 1280, bitrate: 5e6, framerate: 30 }).then(r => $('support').hidden = r.supported, () => $('support').hidden = false);
 
 if (still) { time = T().still; setPlay(false); } sync(true); showCredit(); refresh().catch(() => {}); paint(); thumbs(); document.fonts.ready.then(() => Promise.all(['40px Shrikhand', '40px "DM Serif Display"', '40px Anton', '600 40px Outfit'].map(f => document.fonts.load(f)))).then(() => { thumbs(); paint(); }); loadArt().then(() => { thumbs(); paint(); }); requestAnimationFrame(n => { last = n; loop(n); });
+
+// The four shapes: each one plays a random design, then moves on to another. They use the sample shop, so nobody can record their own video clean
+{
+  const cards = [...document.querySelectorAll('#shapes button')].map(b => ({ c: b.querySelector('canvas'), size: SIZES[b.dataset.v], t: 0, x: null, swap: 0 }));
+  const next = k => { const free = LIVE.filter(x => x !== k.x && !cards.some(o => o.x === x)); k.x = free[Math.floor(Math.random() * free.length)]; k.t = 1.5; };
+  const draw = k => { const [w, h] = k.size, g = k.c.getContext('2d'), x = k.x; g.save(); g.scale(k.c.width / w, k.c.height / h); x.draw(g, w, h, k.t, { ...SAMPLE, headline: x.headline, message: x.message, color: x.color, logo: null, photo: null, plate: true }); g.restore(); };
+  // Drawn only as large as they are shown, to stay light on phones
+  const measure = () => cards.forEach(k => { const [w, h] = k.size, s = Math.min(.4, k.c.clientWidth * Math.min(devicePixelRatio || 1, 2) / w) || .4, W = Math.round(w * s), H = Math.round(h * s); if (k.c.width !== W) { k.c.width = W; k.c.height = H; if (k.x) draw(k); } });
+  cards.forEach((k, i) => { next(k); k.t = still ? k.x.still : 1.5 + i * 2.5; }); measure(); new ResizeObserver(measure).observe($('shapes'));
+  const all = () => cards.forEach(draw); all(); loadArt().then(all); document.fonts.ready.then(all);
+  if (!still) {
+    let on = false, was = 0, turn = 0; new IntersectionObserver(e => on = e[e.length - 1].isIntersecting).observe($('shapes'));
+    const run = n => {
+      requestAnimationFrame(run); const dt = Math.min(.1, (n - was) / 1000); was = n; if (!on || document.hidden || document.querySelector('dialog[open]')) return;
+      turn ^= 1; cards.forEach((k, i) => { k.t += dt; if (k.swap) { if (n > k.swap) { next(k); k.swap = 0; draw(k); k.c.style.opacity = 1; } return; } if (k.t >= DUR - .4) { k.swap = n + 320; k.c.style.opacity = 0; return; } if (i % 2 === turn) draw(k); });
+    }; requestAnimationFrame(run);
+  }
+}
 
 // Glitter: each flake flashes as it catches the light, and moving the pointer or scrolling tilts that light
 const spark = sparkle();
