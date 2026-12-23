@@ -4,6 +4,7 @@ const SHOP = {
   checkout: 'https://payhip.com/b/v2OL3',   // Payhip product page: takes the payment and gives each buyer a code
   email: 'teenengineers18@gmail.com',    // support email shown in the footer
   price: '$10', sale: '$5', saleEnds: '2027-01-31',   // last day of the sale. Keep the same as the sale in Payhip
+  freeUntil: '2026-12-23T23:59:59+05:30',   // every download is free, with no code, until this moment (India time). The page goes back to the price by itself
   counter: 'https://script.google.com/macros/s/AKfycbyw4ATJHcMDaSXDABubn3lHyHdhJh9VyMfdabapF2R1Eag-VMIgv1Cyr7a7zEaLVybY/exec'   // keeps one shared download count per code
 };
 // -------------------------------------------------
@@ -77,11 +78,22 @@ const pick = (id, max, set, word) => {
 };
 pick('logo', 1000, c => logoImg = c, 'logo'); pick('photo', 2000, c => photoImg = c, 'photo');
 
+// Free days: until SHOP.freeUntil nobody needs a code. The time comes from the web server, so changing the clock on a device makes no difference.
+// Text with data-free in index.html shows only while it is free: {t} is the end in the visitor's own time, {p} is the usual price
+let ahead = 0, freeShown = false; const freeEnd = Date.parse(SHOP.freeUntil), free = () => freeEnd > Date.now() + ahead;
+const setClock = () => fetch('./?t=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(6000) }).then(r => { const d = Date.parse(r.headers.get('date')); if (d) ahead = d - Date.now(); }).catch(() => {});
+const freeTill = () => { const e = new Date(freeEnd); return e.toLocaleString('en', { weekday: e.toDateString() === new Date().toDateString() ? undefined : 'long', hour: 'numeric', minute: '2-digit' }).replace(/\s(?=[AP]M)/, '\u00a0'); };
+function showFree() {
+  const on = free(); if (on === freeShown) return; freeShown = on;
+  document.querySelectorAll('[data-free]').forEach(e => { e.usual ??= [...e.childNodes]; e.replaceChildren(...(on ? [e.dataset.free.replace('{t}', freeTill()).replace('{p}', PRICE)] : e.usual)); });
+  $('paypal').hidden = on || !/^https:/.test(SHOP.checkout); showCredit();
+}
+
 // Codes: each one gives 5 downloads in total. The count is kept online, so it is the same in every browser
 let wallet = store.get('ringin.wallet', {});
 const left = () => Object.values(wallet).reduce((s, n) => s + n, 0);
 const keep = (code, n) => { wallet[code] = n; store.set('ringin.wallet', wallet); showCredit(); };
-function showCredit() { const n = left(), any = Object.keys(wallet).length; $('credit').textContent = n ? `${n} ${n === 1 ? 'download' : 'downloads'} left` : any ? 'All downloads used' : '5 videos for ' + PRICE; }
+function showCredit() { const n = left(), any = Object.keys(wallet).length; $('credit').textContent = free() ? 'Free until ' + freeTill() : n ? `${n} ${n === 1 ? 'download' : 'downloads'} left` : any ? 'All downloads used' : '5 videos for ' + PRICE; }
 async function ask(op, code, id) {
   for (let i = 0; ; i++) try {
     const r = await fetch(SHOP.counter, { method: 'POST', body: JSON.stringify({ op, code, id }), signal: AbortSignal.timeout(20000) }), a = await r.json(); if (a.why === 'busy') throw new Error('busy');
@@ -90,7 +102,7 @@ async function ask(op, code, id) {
 }
 const refresh = () => Promise.all(Object.keys(wallet).map(c => ask('check', c)));
 function openPay() { stopSound(); $('codeErr').textContent = ''; $('pay').showModal(); }
-$('buy').onclick = $('openCode').onclick = openPay; document.querySelector('[data-close]').onclick = () => $('pay').close(); $('pay').onclose = startSound;
+$('openCode').onclick = openPay; $('buy').onclick = () => free() ? $('maker').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }) : openPay(); document.querySelector('[data-close]').onclick = () => $('pay').close(); $('pay').onclose = startSound;
 if (/^https:\/\//.test(SHOP.checkout)) $('paypal').href = SHOP.checkout; else { $('paypal').hidden = true; $('noPay').hidden = false; }
 if (SHOP.email) { const a = document.createElement('a'); a.href = 'mailto:' + SHOP.email; a.textContent = SHOP.email; $('contactLine').append('Questions? ', a); }
 $('codeForm').onsubmit = async e => {
@@ -123,22 +135,23 @@ async function save() {
 }
 $('save').onclick = save;
 $('download').onclick = async () => {
-  if (!left()) return openPay(); stopSound(); cancelled = false; $('makeT').textContent = 'Making your video'; $('makeMsg').textContent = 'Keep this page open.'; $('makeClose').textContent = 'Cancel'; $('bar').hidden = false; $('bar').value = 0; $('save').hidden = $('result').hidden = true; $('make').showModal();
+  if (!free() && !left()) return openPay(); stopSound(); cancelled = false; $('makeT').textContent = 'Making your video'; $('makeMsg').textContent = 'Keep this page open.'; $('makeClose').textContent = 'Cancel'; $('bar').hidden = false; $('bar').value = 0; $('save').hidden = $('result').hidden = true; $('make').showModal();
   try {
-    await refresh(); if (cancelled) return; if (!left()) throw new Error('empty');
+    if (free()) await setClock(); const gift = free(); if (cancelled) return;
+    if (!gift) { showFree(); if (!left()) { $('make').close(); setTimeout(openPay, 60); return; } await refresh(); if (cancelled) return; if (!left()) throw new Error('empty'); }
     const blob = await render(p => $('bar').value = p); if (!blob) return;
     // The video is counted online before it is shown. The id stops a retry from being counted twice.
-    const id = crypto.randomUUID(); $('makeMsg').textContent = 'Nearly done.'; $('makeClose').hidden = true; let paid = false;
-    for (const c of Object.keys(wallet).filter(c => wallet[c] > 0)) if ((await ask('use', c, id)).ok) { paid = true; break; }
+    const id = crypto.randomUUID(); let paid = gift; if (!gift) { $('makeMsg').textContent = 'Nearly done.'; $('makeClose').hidden = true; }
+    if (!gift) for (const c of Object.keys(wallet).filter(c => wallet[c] > 0)) if ((await ask('use', c, id)).ok) { paid = true; break; }
     if (!paid) throw new Error('empty');
     if (file) URL.revokeObjectURL(file.url); file = { blob, url: URL.createObjectURL(blob), name: `${(S.name || 'video').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'video'}-${S.tpl}-${S.size}.mp4` };
-    $('bar').hidden = true; $('makeT').textContent = 'Your video is ready'; $('makeMsg').textContent = `Save it now. ${left()} left on your code.`; $('makeClose').textContent = 'Done'; $('result').src = file.url + '#t=' + T().still; $('result').hidden = $('save').hidden = false; $('save').focus();
+    $('bar').hidden = true; $('makeT').textContent = 'Your video is ready'; $('makeMsg').textContent = !gift ? `Save it now. ${left()} left on your code.` : free() ? `Save it now. You can make more, free until ${freeTill()}.` : 'Save it now.'; $('makeClose').textContent = 'Done'; $('result').src = file.url + '#t=' + T().still; $('result').hidden = $('save').hidden = false; $('save').focus();
   } catch (err) { console.error(err); $('bar').hidden = true; $('makeT').textContent = "That didn't work"; $('makeMsg').textContent = err.message === 'unsupported' ? "This browser can't make MP4 files. Open this page in Chrome, Edge or Safari. No download was used." : err.message === 'empty' ? 'All 5 downloads on this code have been used. If you shared your code, videos made by other people count too.' : err.message === 'offline' ? "We couldn't reach the download counter. Check your internet connection and try again." : 'The video could not be made. No download was used, so please try again.'; $('makeClose').textContent = 'Close'; } finally { $('makeClose').hidden = false; }
 };
 $('makeClose').onclick = () => $('make').close(); $('make').oncancel = e => { if ($('makeClose').hidden) e.preventDefault(); }; $('make').onclose = () => { cancelled = true; $('result').pause(); startSound(); };
 if (typeof VideoEncoder === 'undefined') $('support').hidden = false; else VideoEncoder.isConfigSupported({ codec: 'avc1.42001f', width: 720, height: 1280, bitrate: 5e6, framerate: 30 }).then(r => $('support').hidden = r.supported, () => $('support').hidden = false);
 
-if (still) { time = T().still; setPlay(false); } sync(true); showCredit();
+if (still) { time = T().still; setPlay(false); } sync(true); showCredit(); if (freeEnd > Date.now() - 864e5 * 2 || free()) { showFree(); setClock().then(showFree); setInterval(showFree, 5000); }
 // The first screen comes first. The rest is prepared once it has loaded, or sooner if the visitor scrolls, in small steps so the page never freezes
 const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 800 }) : setTimeout(f, 40), steps = jobs => { const go = () => { const j = jobs.shift(); if (j) { j(); idle(go); } }; idle(go); };
 const wake = [], whenNear = (el, f) => { let done; const run = () => { if (!done) { done = true; o.disconnect(); f(); } }, o = new IntersectionObserver(e => e.some(x => x.isIntersecting) && run(), { rootMargin: '500px' }); o.observe(el); wake.push(run); };
